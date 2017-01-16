@@ -62,8 +62,10 @@ There is also a trick to setting up your domain so that it points specfically to
 
 You will need to add what is call an `A` record to the DNS settings of your site, this allows the site to forward its access to a different website. Either add a new `A` record or edit the previous one and set its settings to   
 
-|Record|Hostname|Value|
-|:=:|:=:|:=:|
-|A|@|IntendedIP|
+| Record        | Hostname          | Value         |
+| ------------- |:-------------:|:-------------:|
+| A | @         |ip.of.server   |
 
-and now the forwarding should begin. This may take up to 24 hours based on your provider so do not fret if the transition is not instant.
+and now the forwarding should begin. This may take up to 24 hours based on your provider so do not fret if the transition is not instant.   
+
+You will also need to edit some CNAME records here in order for the mailgun setup to word correctly but you can find more information on that in the mailgun reference docs.
