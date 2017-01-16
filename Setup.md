@@ -1,6 +1,10 @@
 # Setup
 
-This setup page assumes that you have to completely install and setup the application in its entirety. This assumes that you are hosting this on a Linux server (Ubuntu was used for our setup) and have already installed a Nginx server but have yet to actually proxy your DNS website to the locally hosted website.
+This setup page assumes that you have to completely install and setup the application in its entirety. This assumes that you are hosting this on a Linux server (Ubuntu was used for our setup) and have already installed a Nginx server but have yet to actually proxy your DNS website to the locally hosted website.   
+
+You can also use the included scripts for handling all of the steps after the project has been cloned and the configuration files and directories have been setup with the libraries. After step 7, simply run the included `setup.sh` script from the root directory by using   
+`. ./setup.sh`   
+This will setup all the needed environment variables, install the npm packages, make the needed symlinks
 
 __Setup Steps__   
 
