@@ -22,4 +22,24 @@ __Setup Steps__
 `grunt prod`   
 `grunt server &`   
 Move into the `src/app/missiondm_server` directory and run the included `run.sh` script with `./run.sh &`   
-11. App should now be up and running and accessible from the defined port in the grunt.js file, by default :8888
+11. App should now be up and running and accessible from the defined port in the grunt.js file, by default :8888    
+
+## Proxying your server to correct port
+
+If you want people to access the application from the purchased domain, i.e. `missiondm.org` or what have you, you will need to add a section into your nginx or apache server that proxies connections from that web address to the local port that the frontend website is running on.    
+
+__Nginx Setup__
+We will be using nginx in this case. This configuration can be simply done by editing the default server configuration in your `/etc/nginx/sites-available` directory (or wherever your nginx configuration files are located). You will simply need to add this to the `sites-available/default` server configuration (in its own section preferably below the previous existing server definitions)
+
+    server {
+        listen       80;
+        server_name  websitename.com;
+
+        location / {
+            proxy_pass http://127.0.0.1:PORT;
+        }
+    }    
+
+and then use the `nginx -s reload` command to reset nginx and have your server start proxying connections from your website to the intended port.   
+
+You can find a great reference for this [here](https://gist.github.com/soheilhy/8b94347ff8336d971ad0)
