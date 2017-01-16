@@ -21,7 +21,7 @@ __Setup Steps__
 `sudo -u postgres psql postgres`   
 `\password postgres` (in Postgres client that has popped up)   
 `\q` (quit the Postgres client)   
-`sudo -u postgres createdb mydb' (exchange mydb with wanted DB name)
+`sudo -u postgres createdb mydb` (exchange mydb with wanted DB name)    
 `psql -h localhost -d mydb -U postgres -f /path/to/backup.sql` (to import the db from given backup.sql file, which is found in the `src/app/database` directory)
 3. You have your DB now setup, next you will need to clone the repository onto your server using git.
 4. Once cloned, you will need to grab the libraries mentioned in the README. These are important as the newly updated libraries are incompatible with the app, these deprecated ones are a workaround. Place these libraries in their specified locations from the README.
