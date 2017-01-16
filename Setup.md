@@ -1,6 +1,6 @@
 # Setup
 
-This setup page assumes that you have to completely install and setup the application in its entirety. This assumes that you have already installed a Nginx server but have yet to actually proxy your DNS website to the locally hosted website.
+This setup page assumes that you have to completely install and setup the application in its entirety. This assumes that you are hosting this on a Linux server (Ubuntu was used for our setup) and have already installed a Nginx server but have yet to actually proxy your DNS website to the locally hosted website.
 
 __Setup Steps__   
 
