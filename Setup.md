@@ -14,4 +14,12 @@ __Setup Steps__
 3. You have your DB now setup, next you will need to clone the repository onto your server using git.
 4. Once cloned, you will need to grab the libraries mentioned in the README. These are important as the newly updated libraries are incompatible with the app, these deprecated ones are a workaround. Place these libraries in their specified locations from the README.
 5. Install all the necessary node packages by running `npm install` inside of the `src/app/webapp` directory.
-6. You will need to run the included script `make_symlinks.sh` from the `src/app/missiondm_server/js` __after__ settings the variables for `$ASSPATH` using `export ASSPATH=/path/to/src/app/`
+6. You will need to run the included script `make_symlinks.sh` from the `src/app/missiondm_server/js` __after__ settings the variables for `$ASSPATH` using `export ASSPATH=/path/to/src/app/`. This command will create necessary symlinks from the webapp directory min.js distributions and place them into the missiondm_server directory. Don't worry about exactly what that means.
+7. Setup your `config.js` and `config.json` files from the templates. Make sure you have them ignored from being pushed up to Github (they should be auto ignored in the .gitignore file). 
+8. Now you will need to build the go server. Before you can use go, you will need to setup a variable called GOPATH in bash that tells the terminal cli where the app is in reference to the Go executable. All you need to do is go to the root folder, which has the `src/` directory, and run `export GOPATH=$(pwd)`. After this has been completed, run `go env` and look for the definition set for GOPATH. It should point to the application's root folder.
+9. Now that your path is set, cd into the `src/app/missiondm_server` directory and run `go build`. This should build the go server executable in this directory.
+10. You have everything you need to run the app, now you will need to run the grunt server and go server in parallel. To do this, run   
+`grunt prod`   
+`grunt server &`   
+Move into the `src/app/missiondm_server` directory and run the included `run.sh` script with `./run.sh &`   
+11. App should now be up and running and accessible from the defined port in the grunt.js file, by default :8888
