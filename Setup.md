@@ -54,4 +54,16 @@ We will be using nginx in this case. This configuration can be simply done by ed
 
 and then use the `nginx -s reload` command to reset nginx and have your server start proxying connections from your website to the intended port.   
 
-You can find a great reference for this [here](https://gist.github.com/soheilhy/8b94347ff8336d971ad0)
+You can find a great reference for this [here](https://gist.github.com/soheilhy/8b94347ff8336d971ad0)   
+
+__DNS Setup__
+
+There is also a trick to setting up your domain so that it points specfically to the intended ip and is proxied to the port by our now updated nginx server. You will need to login to the website of the provider you purchased your domain from, and then go to the Manage DNS settings of your purchased domain.   
+
+You will need to add what is call an `A` record to the DNS settings of your site, this allows the site to forward its access to a different website. Either add a new `A` record or edit the previous one and set its settings to   
+
+|Record|Hostname|Value|
+|:=:|:=:|:=:|
+|A|@|IntendedIP|
+
+and now the forwarding should begin. This may take up to 24 hours based on your provider so do not fret if the transition is not instant.
