@@ -19,7 +19,7 @@ By default, the app has preconfigured ports that the Grunt, BrowserSync, and Go 
 | ------------- |:-------------:|
 | Grunt (Website)| 8888         |
 | BrowserSync   | 9999          |
-| Go API        | 8080          |   
+| Go API        | 8000          |   
 
 Connecting to each of these is as simple as going to `http://ip.of.server.here:port` and with this logic you can run all of the API requests for the go server without setting up a dedicate api server in Nginx.
 
