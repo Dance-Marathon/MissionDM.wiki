@@ -1,0 +1,17 @@
+# Setup
+
+This setup page assumes that you have to completely install and setup the application in its entirety. This assumes that you have already installed a Nginx server but have yet to actually proxy your DNS website to the locally hosted website.
+
+__Setup Steps__   
+
+1. You will need to install Go, Node.js and its package manager NPM, and Postgres database management system. You can do this in a variety of ways but the easiest would be to simply use `apt-get install <package name>`.
+2. Setup the Postgres database. You will need to setup the main user settings and a new database. You can find a quick and easy reference [here](https://help.ubuntu.com/community/PostgreSQL) but in essence you will need to do   
+`sudo -u postgres psql postgres`   
+`\password postgres` (in Postgres client that has popped up)   
+`\q` (quit the Postgres client)   
+`sudo -u postgres createdb mydb' (exchange mydb with wanted DB name)
+`psql -h localhost -d mydb -U postgres -f /path/to/backup.sql` (to import the db from given backup.sql file)
+3. You have your DB now setup, next you will need to clone the repository onto your server using git.
+4. Once cloned, you will need to grab the libraries mentioned in the README. These are important as the newly updated libraries are incompatible with the app, these deprecated ones are a workaround. Place these libraries in their specified locations from the README.
+5. Install all the necessary node packages by running `npm install` inside of the `src/app/webapp` directory.
+6. You will need to run the included script `make_symlinks.sh` from the `src/app/missiondm_server/js` __after__ settings the variables for `$ASSPATH` using `export ASSPATH=/path/to/src/app/`
