@@ -12,7 +12,13 @@ You can now run the server using the `run_missiondm.sh` script also included in 
 
 `. ./run_missiondm.sh`
 
-This will run the grunt server and go server in the background.
+This will run the grunt server and go server in the background.   
+
+If you ever need to kill the running servers, simply use the shutdown script in the root directory with   
+
+`. ./shutdown_servers.sh`   
+
+This will shutdown the servers used with the application and kill the background processes.
 
 __Setup Steps__   
 
