@@ -17,7 +17,7 @@ __Setup Steps__
 `\q` (quit the Postgres client)   
 `sudo -U postgres createdb mydb` (exchange mydb with wanted DB name)    
 `psql -h localhost -d mydb -U postgres -f /path/to/backup.sql` (to import the db from given backup.sql file, which is found in the `src/app/database` directory)
-3. You have your DB now setup, next you will need to clone the repository onto your server using git.
+3. You have your DB now setup, next you will need to clone the repository onto your server using git. This must be done, if using our configuration, in the `/www/` directory of the DM server, that way you can get the Nginx server to reach it. You may also need to change the file permissions once cloned so that the Nginx process has access to that directory.
 4. Once cloned, you will need to grab the libraries mentioned in the README. These are important as the newly updated libraries are incompatible with the app, these deprecated ones are a workaround. Place these libraries in their specified locations from the README.
 5. Install all the necessary node packages by running `npm install` inside of the `src/app/webapp` directory.
 6. You will need to run the included script `make_symlinks.sh` from the `src/app/missiondm_server/js` __after__ settings the variables for `$ASSPATH` using `export ASSPATH=/path/to/src/app/`. This command will create necessary symlinks from the webapp directory min.js distributions and place them into the missiondm_server directory. Don't worry about exactly what that means.
