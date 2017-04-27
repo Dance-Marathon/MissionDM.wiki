@@ -69,12 +69,12 @@ You will also need to edit some CNAME records here in order for the mailgun setu
 To have the server simply start and stop when the Ubuntu server launches, you will need to create what is called an [Upstart Event](https://www.digitalocean.com/community/tutorials/the-upstart-event-system-what-it-is-and-how-to-use-it)
 
 To do this, simply follow the setups in the above link:
-1. Create a new config file in `/etc/init/` and call it whatever, in this case I called it `missiondm_server`
+1. Create a new config file in `/etc/init/` and call it whatever, in this case I called it `missiondm_server.conf`
 2. Denote in this config file the startup and takedown operations you want to have happen. This will occur when the server launches and closes, just to ensure that it closes safely.
 
-You can use the example one that I have already set up on the DM server if you ever need to recreate it:
-`missiondm_server.conf`
-
+You can use the example one that I have already set up on the DM server if you ever need to recreate it:   
+Filename: `missiondm_server.conf`
+```
 # Service to run MissionDM Server
 
 description 	"MissionDM Server"
@@ -95,4 +95,8 @@ console output
 # Startup script
 chdir /www/MissionDM/src/app/missiondm_server
 exec ./missiondm_server
+```
 
+Now you can simply launch or close the server using    
+`sudo service missiondm_server start` to start the server   
+`sudo service missiondm_server stop` to stop the server   
