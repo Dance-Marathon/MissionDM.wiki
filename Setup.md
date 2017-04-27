@@ -8,18 +8,6 @@ You can also use the included scripts for handling all of the steps after the pr
 
 This will setup all the needed environment variables, install the npm packages, make the needed symlinks, and build the go executable.   
 
-You can now run the server using the `run_missiondm.sh` script also included in the root directory by using   
-
-`. ./run_missiondm.sh`
-
-This will run the grunt server and go server in the background.   
-
-If you ever need to kill the running servers, simply use the shutdown script in the root directory with   
-
-`. ./shutdown_servers.sh`   
-
-This will shutdown the servers used with the application and kill the background processes.
-
 __Setup Steps__   
 
 1. You will need to install Go, Node.js and its package manager NPM, and Postgres database management system. You can do this in a variety of ways but the easiest would be to simply use `apt-get install <package name>`.
@@ -75,3 +63,36 @@ You will need to add what is call an `A` record to the DNS settings of your site
 and now the forwarding should begin. This may take up to 24 hours based on your provider so do not fret if the transition is not instant.   
 
 You will also need to edit some CNAME records here in order for the mailgun setup to word correctly but you can find more information on that in the mailgun reference docs.
+
+### Start and Stop With Server Launch
+
+To have the server simply start and stop when the Ubuntu server launches, you will need to create what is called an [Upstart Event](https://www.digitalocean.com/community/tutorials/the-upstart-event-system-what-it-is-and-how-to-use-it)
+
+To do this, simply follow the setups in the above link:
+1. Create a new config file in `/etc/init/` and call it whatever, in this case I called it `missiondm_server`
+2. Denote in this config file the startup and takedown operations you want to have happen. This will occur when the server launches and closes, just to ensure that it closes safely.
+
+You can use the example one that I have already set up on the DM server if you ever need to recreate it:
+`missiondm_server.conf`
+
+# Service to run MissionDM Server
+
+description 	"MissionDM Server"
+author		"R. Alex Clark <github/aclark2089>"
+
+
+# Startup
+start on runlevel [2345]
+stop on runlevel [016]
+
+# Respawn the server indefinitely
+respawn
+respawn limit unlimited
+
+# Output to Console
+console output
+
+# Startup script
+chdir /www/MissionDM/src/app/missiondm_server
+exec ./missiondm_server
+
