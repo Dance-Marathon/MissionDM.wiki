@@ -24,28 +24,46 @@ __Setup Steps__
 7. Setup your `config.js` and `config.json` files from the templates. Make sure you have them ignored from being pushed up to Github (they should be auto ignored in the .gitignore file). 
 8. Now you will need to build the go server. Before you can use go, you will need to setup a variable called GOPATH in bash that tells the terminal cli where the app is in reference to the Go executable. All you need to do is go to the root folder, which has the `src/` directory, and run `export GOPATH=$(pwd)`. After this has been completed, run `go env` and look for the definition set for GOPATH. It should point to the application's root folder.
 9. Now that your path is set, cd into the `src/app/missiondm_server` directory and run `go build`. This should build the go server executable in this directory.
-10. You have everything you need to run the app, now you will need to run the grunt server and go server in parallel. To do this, run   
-`grunt prod`   
-`grunt server &`   
-Move into the `src/app/missiondm_server` directory and run the included `run.sh` script with `./run.sh &`   
-11. App should now be up and running and accessible from the defined port in the grunt.js file, by default :8888    
+10. You have everything you need to run the app. Now if you run the Go server (which we will get into later in this page) and setup the Nginx configuration to display the the MissionDM website on port 80, we should be able to see the site and play MissionDM!
 
 ## Proxying your server to correct port
 
 If you want people to access the application from the purchased domain, i.e. `missiondm.org` or what have you, you will need to add a section into your nginx or apache server that proxies connections from that web address to the local port that the frontend website is running on.    
 
 __Nginx Setup__
-We will be using nginx in this case. This configuration can be simply done by editing the default server configuration in your `/etc/nginx/sites-available` directory (or wherever your nginx configuration files are located). You will simply need to add this to the `sites-available/default` server configuration (in its own section preferably below the previous existing server definitions)
+We will be using nginx in this case. This configuration can be simply done by editing the default server configuration in your `/etc/nginx/sites-available` directory (or wherever your nginx configuration files are located). You will simply need to add this to the `sites-available/default` server configuration (in its own section preferably below the previous existing server definitions). Here is the basic one we have been using, which you can feel free to replicate if something needs to be changed:   
 
-    server {
-        listen       80;
-        server_name  websitename.com;
+```
 
-        location / {
-            proxy_pass http://127.0.0.1:PORT;
-        }
-    }    
+# MissionDM Server
 
+server {
+
+	listen 80;
+    server_name missiondm.org;
+
+    index index.html index.htm;
+
+    # Set location for serving files
+    location / {
+    	root /www/MissionDM/src/app/webapp;
+		try_files $uri $uri/  /index.html;
+	}
+
+	# Error Handling
+	error_page 404 /404.html;
+
+	# redirect server error pages to the static page /50x.html
+	#
+	error_page 500 502 503 504 /50x.html;
+	location = /50x.html {
+		root /usr/share/nginx/www;
+	}
+
+
+}
+
+```
 and then use the `nginx -s reload` command to reset nginx and have your server start proxying connections from your website to the intended port.   
 
 You can find a great reference for this [here](https://gist.github.com/soheilhy/8b94347ff8336d971ad0)   
